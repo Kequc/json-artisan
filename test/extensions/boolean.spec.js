@@ -1,6 +1,6 @@
 'use strict';
-const mocha = require('mocha');
-const expect = require('chai').expect;
+const assert = require('node:assert/strict');
+const { describe, it } = require('node:test');
 
 const $ = require('../../lib/extensions');
 
@@ -8,16 +8,16 @@ describe('Boolean extension', function () {
     describe('Toggle', function () {
         const operation = $.Boolean.Toggle;
         it('toogles a boolean', function () {
-            expect(operation()(false)).to.equal(true);
-            expect(operation()(true)).to.equal(false);
-            expect(operation(true)(false)).to.equal(true);
-            expect(operation(false)(true)).to.equal(false);
+            assert.strictEqual(operation()(false), true);
+            assert.strictEqual(operation()(true), false);
+            assert.strictEqual(operation(true)(false), true);
+            assert.strictEqual(operation(false)(true), false);
         });
         it('sets a default on invalid data', function () {
-            expect(operation()(undefined)).to.equal(true);
-            expect(operation()('string')).to.equal(true);
-            expect(operation(false)(undefined)).to.equal(false);
-            expect(operation(true)([2])).to.equal(true);
+            assert.strictEqual(operation()(undefined), true);
+            assert.strictEqual(operation()('string'), true);
+            assert.strictEqual(operation(false)(undefined), false);
+            assert.strictEqual(operation(true)([2]), true);
         });
     });
 });

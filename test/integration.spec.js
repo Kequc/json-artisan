@@ -1,6 +1,6 @@
 'use strict';
-const mocha = require('mocha');
-const expect = require('chai').expect;
+const assert = require('node:assert/strict');
+const { beforeEach, describe, it } = require('node:test');
 
 const artisan = require('../lib/index');
 const { $, whatIsIt } = artisan;
@@ -8,8 +8,8 @@ const { $, whatIsIt } = artisan;
 describe('library', function () {
     describe('Little things', function () {
         it('exposes $ and whatIsIt', function () {
-            expect(artisan.$).to.equal($);
-            expect(artisan.whatIsIt).to.equal(whatIsIt);
+            assert.strictEqual(artisan.$, $);
+            assert.strictEqual(artisan.whatIsIt, whatIsIt);
         });
         it('runs example from the readme', function () {
             const result = artisan({
@@ -37,7 +37,7 @@ describe('library', function () {
                 },
                 canDraw: true
             };
-            expect(result).to.eql(expected);
+            assert.deepStrictEqual(result, expected);
         });
     });
     describe('Operations', function () {
@@ -62,7 +62,7 @@ describe('library', function () {
             };
         });
         it('can deep extend complex objects', function () {
-            const myBuffer = new Buffer(100);
+            const myBuffer = Buffer.alloc(100);
             const source = {
                 hello: undefined,
                 deep: {
@@ -92,7 +92,7 @@ describe('library', function () {
                 name: 'ruddiger',
                 age: 27
             };
-            expect(artisan(target, source)).to.eql(expected);
+            assert.deepStrictEqual(artisan(target, source), expected);
         });
         it('can do neat things with extensions', function () {
             const source = {
@@ -124,7 +124,7 @@ describe('library', function () {
                 name: 'ruddiger',
                 age: 28
             };
-            expect(artisan(target, source)).to.eql(expected);
+            assert.deepStrictEqual(artisan(target, source), expected);
         });
     });
 });

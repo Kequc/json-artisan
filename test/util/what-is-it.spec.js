@@ -1,77 +1,77 @@
 'use strict';
-const mocha = require('mocha');
-const expect = require('chai').expect;
+const assert = require('node:assert/strict');
+const { describe, it } = require('node:test');
 
 const whatIsIt = require('../../lib/util/what-is-it');
 
 describe('whatIsIt', function () {
     describe('Null and undefined', function () {
         it('correctly detects empty values', function () {
-            expect(whatIsIt(null)).to.equal('null');
-            expect(whatIsIt(undefined)).to.equal('undefined');
-            expect(whatIsIt()).to.equal('undefined');
+            assert.strictEqual(whatIsIt(null), 'null');
+            assert.strictEqual(whatIsIt(undefined), 'undefined');
+            assert.strictEqual(whatIsIt(), 'undefined');
         })
     });
     describe('String', function () {
         it('correctly detects strings', function () {
-            expect(whatIsIt('hello')).to.equal('string');
-            expect(whatIsIt(new String())).to.equal('string');
-            expect(whatIsIt('new\nline and spaces')).to.equal('string');
-            expect(whatIsIt('11')).to.equal('string');
-            expect(whatIsIt('')).to.equal('string');
+            assert.strictEqual(whatIsIt('hello'), 'string');
+            assert.strictEqual(whatIsIt(new String()), 'string');
+            assert.strictEqual(whatIsIt('new\nline and spaces'), 'string');
+            assert.strictEqual(whatIsIt('11'), 'string');
+            assert.strictEqual(whatIsIt(''), 'string');
         })
     });
     describe('Number', function () {
         it('correctly detects numbers', function () {
-            expect(whatIsIt(100)).to.equal('number');
-            expect(whatIsIt(new Number())).to.equal('number');
-            expect(whatIsIt(0)).to.equal('number');
+            assert.strictEqual(whatIsIt(100), 'number');
+            assert.strictEqual(whatIsIt(new Number()), 'number');
+            assert.strictEqual(whatIsIt(0), 'number');
         })
     });
     describe('Boolean', function () {
         it('correctly detects booleans', function () {
-            expect(whatIsIt(true)).to.equal('boolean');
-            expect(whatIsIt(false)).to.equal('boolean');
-            expect(whatIsIt(new Boolean())).to.equal('boolean');
+            assert.strictEqual(whatIsIt(true), 'boolean');
+            assert.strictEqual(whatIsIt(false), 'boolean');
+            assert.strictEqual(whatIsIt(new Boolean()), 'boolean');
         })
     });
     describe('Array', function () {
         it('correctly detects arrays', function () {
-            expect(whatIsIt(['test', 1234])).to.equal('array');
-            expect(whatIsIt(['string'])).to.equal('array');
-            expect(whatIsIt([undefined])).to.equal('array');
-            expect(whatIsIt([null])).to.equal('array');
-            expect(whatIsIt(new Array())).to.equal('array');
-            expect(whatIsIt([function () {}])).to.equal('array');
-            expect(whatIsIt([])).to.equal('array');
+            assert.strictEqual(whatIsIt(['test', 1234]), 'array');
+            assert.strictEqual(whatIsIt(['string']), 'array');
+            assert.strictEqual(whatIsIt([undefined]), 'array');
+            assert.strictEqual(whatIsIt([null]), 'array');
+            assert.strictEqual(whatIsIt(new Array()), 'array');
+            assert.strictEqual(whatIsIt([function () {}]), 'array');
+            assert.strictEqual(whatIsIt([]), 'array');
         })
     });
     describe('Function', function () {
         it('correctly detects functions', function () {
-            expect(whatIsIt(() => {})).to.equal('function');
-            expect(whatIsIt((value) => { return 11; })).to.equal('function');
-            expect(whatIsIt(function () {})).to.equal('function');
-            expect(whatIsIt(function (value) { return 'str'; })).to.equal('function');
-            expect(whatIsIt(new Function())).to.equal('function');
-            expect(whatIsIt(value => [])).to.equal('function');
+            assert.strictEqual(whatIsIt(() => {}), 'function');
+            assert.strictEqual(whatIsIt((value) => { return 11; }), 'function');
+            assert.strictEqual(whatIsIt(function () {}), 'function');
+            assert.strictEqual(whatIsIt(function (value) { return 'str'; }), 'function');
+            assert.strictEqual(whatIsIt(new Function()), 'function');
+            assert.strictEqual(whatIsIt(value => []), 'function');
         })
     });
     describe('Object', function () {
         it('correctly detects objects', function () {
-            expect(whatIsIt({ test: 'yay', cat: function () {} })).to.equal('object');
-            expect(whatIsIt({ number: 113 })).to.equal('object');
-            expect(whatIsIt(new Object())).to.equal('object');
-            expect(whatIsIt({ '0': 'cats', '1': 'dogs' })).to.equal('object');
-            expect(whatIsIt({})).to.equal('object');
+            assert.strictEqual(whatIsIt({ test: 'yay', cat: function () {} }), 'object');
+            assert.strictEqual(whatIsIt({ number: 113 }), 'object');
+            assert.strictEqual(whatIsIt(new Object()), 'object');
+            assert.strictEqual(whatIsIt({ '0': 'cats', '1': 'dogs' }), 'object');
+            assert.strictEqual(whatIsIt({}), 'object');
         })
         it('treats constructor as ordinary data on JSON objects', function () {
-            expect(whatIsIt(JSON.parse('{"constructor":null}'))).to.equal('object');
-            expect(whatIsIt(JSON.parse('{"constructor":{"name":"Example"}}'))).to.equal('object');
+            assert.strictEqual(whatIsIt(JSON.parse('{"constructor":null}')), 'object');
+            assert.strictEqual(whatIsIt(JSON.parse('{"constructor":{"name":"Example"}}')), 'object');
         });
     });
     describe('Other', function () {
         it('correctly defaults unknown', function () {
-            expect(whatIsIt(new Buffer(100))).to.equal('unknown');
+            assert.strictEqual(whatIsIt(Buffer.alloc(100)), 'unknown');
         })
     });
 });

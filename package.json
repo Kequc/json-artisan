@@ -5,7 +5,7 @@
   "author": "mr.kequc@gmail.com",
   "license": "ISC",
   "scripts": {
-    "test": "mocha --recursive ./test"
+    "test": "node --test"
   },
   "files": [
     "lib/"
@@ -25,9 +25,5 @@
     "extend",
     "couchdb"
   ],
-  "devDependencies": {
-    "chai": "^3.5.0",
-    "mocha": "^2.4.5"
-  },
   "dependencies": {}
 }

@@ -1,6 +1,6 @@
 'use strict';
-const mocha = require('mocha');
-const expect = require('chai').expect;
+const assert = require('node:assert/strict');
+const { describe, it } = require('node:test');
 
 const $ = require('../../lib/extensions');
 
@@ -8,43 +8,43 @@ describe('String extension', function () {
     describe('Append', function () {
         const operation = $.String.Append;
         it('appends a string', function () {
-            expect(operation()('hello')).to.equal('hello');
-            expect(operation()('test')).to.equal('test');
-            expect(operation('tammy')('cat')).to.equal('cattammy');
-            expect(operation('bill')('dog')).to.equal('dogbill');
+            assert.strictEqual(operation()('hello'), 'hello');
+            assert.strictEqual(operation()('test'), 'test');
+            assert.strictEqual(operation('tammy')('cat'), 'cattammy');
+            assert.strictEqual(operation('bill')('dog'), 'dogbill');
         });
         it('appends a string with separator', function () {
-            expect(operation(undefined, '-')('hello')).to.equal('hello-');
-            expect(operation(undefined, '/')('test')).to.equal('test/');
-            expect(operation('tammy', ', ')('cat')).to.equal('cat, tammy');
-            expect(operation('bill', '>')('dog')).to.equal('dog>bill');
+            assert.strictEqual(operation(undefined, '-')('hello'), 'hello-');
+            assert.strictEqual(operation(undefined, '/')('test'), 'test/');
+            assert.strictEqual(operation('tammy', ', ')('cat'), 'cat, tammy');
+            assert.strictEqual(operation('bill', '>')('dog'), 'dog>bill');
         });
         it('sets a default on invalid data', function () {
-            expect(operation()(undefined)).to.equal('');
-            expect(operation()(11)).to.equal('');
-            expect(operation('tammy')(undefined)).to.equal('tammy');
-            expect(operation('bill')(['dog'])).to.equal('bill');
+            assert.strictEqual(operation()(undefined), '');
+            assert.strictEqual(operation()(11), '');
+            assert.strictEqual(operation('tammy')(undefined), 'tammy');
+            assert.strictEqual(operation('bill')(['dog']), 'bill');
         });
     });
     describe('Prepend', function () {
         const operation = $.String.Prepend;
         it('prepends a string', function () {
-            expect(operation()('hello')).to.equal('hello');
-            expect(operation()('test')).to.equal('test');
-            expect(operation('tammy')('cat')).to.equal('tammycat');
-            expect(operation('bill')('dog')).to.equal('billdog');
+            assert.strictEqual(operation()('hello'), 'hello');
+            assert.strictEqual(operation()('test'), 'test');
+            assert.strictEqual(operation('tammy')('cat'), 'tammycat');
+            assert.strictEqual(operation('bill')('dog'), 'billdog');
         });
         it('prepends a string with separator', function () {
-            expect(operation(undefined, '-')('hello')).to.equal('-hello');
-            expect(operation(undefined, '/')('test')).to.equal('/test');
-            expect(operation('tammy', ', ')('cat')).to.equal('tammy, cat');
-            expect(operation('bill', '>')('dog')).to.equal('bill>dog');
+            assert.strictEqual(operation(undefined, '-')('hello'), '-hello');
+            assert.strictEqual(operation(undefined, '/')('test'), '/test');
+            assert.strictEqual(operation('tammy', ', ')('cat'), 'tammy, cat');
+            assert.strictEqual(operation('bill', '>')('dog'), 'bill>dog');
         });
         it('sets a default on invalid data', function () {
-            expect(operation()(undefined)).to.equal('');
-            expect(operation()(11)).to.equal('');
-            expect(operation('tammy')(undefined)).to.equal('tammy');
-            expect(operation('bill')(['dog'])).to.equal('bill');
+            assert.strictEqual(operation()(undefined), '');
+            assert.strictEqual(operation()(11), '');
+            assert.strictEqual(operation('tammy')(undefined), 'tammy');
+            assert.strictEqual(operation('bill')(['dog']), 'bill');
         });
     });
 });
