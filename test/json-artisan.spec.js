@@ -60,6 +60,52 @@ describe('artisan', function () {
             expect(result).to.equal(target);
             expect(result).to.eql(source);
         });
+        it('does not merge into the target prototype', function () {
+            const prototype = {};
+            const target = Object.create(prototype);
+            const source = JSON.parse('{"__proto__":{"marker":true},"value":1}');
+
+            expect(artisan(target, source)).to.equal(target);
+            expect(Object.getPrototypeOf(target)).to.equal(prototype);
+            expect(Object.keys(prototype)).to.eql([]);
+            expect(Object.keys(target)).to.eql(['value']);
+            expect(target.value).to.equal(1);
+        });
+        it('ignores prototype keys inside objects and arrays', function () {
+            const source = JSON.parse('{"nested":{"__proto__":null},"items":[{"__proto__":null}]}');
+            const result = artisan({}, source);
+
+            expect(Object.getPrototypeOf(result.nested)).to.equal(Object.prototype);
+            expect(Object.getPrototypeOf(result.items[0])).to.equal(Object.prototype);
+            expect(Object.keys(result.nested)).to.eql([]);
+            expect(Object.keys(result.items[0])).to.eql([]);
+        });
+        it('writes own values without merging inherited objects or invoking inherited setters', function () {
+            const prototype = {
+                nested: { value: 'original' },
+                set label(value) { throw new Error('Inherited setter called'); }
+            };
+            const target = Object.create(prototype);
+            const source = { nested: { value: 'updated' }, label: 'own value' };
+
+            const result = artisan(target, source);
+            expect(prototype.nested.value).to.equal('original');
+            expect(Object.keys(result)).to.eql(['nested', 'label']);
+            expect(result.nested.value).to.equal('updated');
+            expect(result.label).to.equal('own value');
+        });
+        it('deep merges JSON objects with constructor fields', function () {
+            const target = JSON.parse('{"constructor":"old","nested":{"constructor":{"keep":true}}}');
+            const source = JSON.parse('{"constructor":"new","nested":{"constructor":{"add":true},"prototype":"data"}}');
+            const expected = {
+                constructor: 'new',
+                nested: { constructor: { keep: true, add: true }, prototype: 'data' }
+            };
+
+            expect(artisan(target, source)).to.equal(target);
+            expect(target).to.eql(expected);
+            expect(Object.getPrototypeOf(target)).to.equal(Object.prototype);
+        });
     });
     describe('Array', function () {
         it('overwrites a target non-array', function () {

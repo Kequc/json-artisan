@@ -39,5 +39,16 @@ describe('Object extension', function () {
                 deep: { dog: 'francey' }
             });
         });
+        it('preserves the replacement prototype and its inherited values', function () {
+            const prototype = { nested: {} };
+            const replacement = Object.create(prototype);
+            const previous = JSON.parse('{"__proto__":null,"nested":{"old":true}}');
+            const result = operation(replacement)(previous);
+
+            expect(Object.getPrototypeOf(result)).to.equal(prototype);
+            expect(Object.keys(prototype.nested)).to.eql([]);
+            expect(Object.keys(result)).to.eql(['nested']);
+            expect(result.nested).to.equal(undefined);
+        });
     });
 });

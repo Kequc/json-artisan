@@ -64,6 +64,10 @@ describe('whatIsIt', function () {
             expect(whatIsIt({ '0': 'cats', '1': 'dogs' })).to.equal('object');
             expect(whatIsIt({})).to.equal('object');
         })
+        it('treats constructor as ordinary data on JSON objects', function () {
+            expect(whatIsIt(JSON.parse('{"constructor":null}'))).to.equal('object');
+            expect(whatIsIt(JSON.parse('{"constructor":{"name":"Example"}}'))).to.equal('object');
+        });
     });
     describe('Other', function () {
         it('correctly defaults unknown', function () {
